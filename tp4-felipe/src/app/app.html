@@ -1,0 +1,21 @@
+@if(usuarioLogeado){
+  <h2>Bienvenido</h2>
+  <button (click)="CerrarSesion()" class="btn btn-danger">Cerrar Sesion</button>
+} @else{
+  <h2>Iniciar Sesion</h2>
+  <button (click)="IniciarSesion()" class="btn btn-success">Iniciar Sesion</button>
+}
+@for (producto of productos; track producto.id){
+  <div>{{producto.id}}_ {{producto.nombre}}, Precio:{{producto.precio}}</div>
+}
+<input [(ngModel)]="busqueda"
+placeholder="Buscar producto...">
+<p>{{ peliculasFiltradas.length }} resultados</p>
+@for (p of peliculasFiltradas;
+ track p.id) {
+ <div>{{ p.id }}_ {{p.nombre}}, Precio:{{p.precio}}</div>
+} @empty {
+ <p>Sin resultados</p>
+}
+
+
